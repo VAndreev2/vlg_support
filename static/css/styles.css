@@ -1,0 +1,236 @@
+/* static/styles.css */
+/*
+ * Global styles for the digital support consultant landing page.
+ *
+ * The design follows a minimalist, Apple‑style aesthetic with ample white
+ * space, glassmorphism elements and gentle shadows. It adapts gracefully
+ * to both desktop and mobile viewports and supports reduced motion
+ * preferences. Icons and images are loaded from the static directory via
+ * relative paths.
+ */
+
+/* Basic reset */
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	overflow: hidden;
+
+	font-family:
+		-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	background-image:
+		radial-gradient(
+			ellipse at 50% 30%,
+			rgba(255, 255, 255, 0.78) 0%,
+			rgba(255, 255, 255, 0.58) 40%,
+			rgba(255, 255, 255, 0.35) 100%
+		),
+		url('../img/background.png');
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center;
+	background-attachment: fixed;
+
+	position: relative;
+}
+
+/* Container for animated light spots (bokeh) */
+#bokeh {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 0;
+}
+
+/* Hero section containing the logo, heading and buttons */
+.hero {
+	position: relative;
+	text-align: center;
+	z-index: 1;
+	width: min(980px, 92vw);
+	margin: 0 auto;
+	padding: 2.5rem 1.5rem;
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2rem;
+
+	background: transparent;
+	border: none;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	box-shadow: none;
+	border-radius: 0;
+}
+
+.logo {
+	width: 150px; /* ✅ больше */
+	height: auto;
+	margin-bottom: 0.6rem;
+	filter: drop-shadow(0 12px 24px rgba(31, 38, 135, 0.16));
+	opacity: 0.98;
+}
+
+/* Heading styling */
+h1 {
+	margin: 0;
+	font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+	font-weight: 650;
+	text-align: center;
+	line-height: 1.18;
+	letter-spacing: -0.02em;
+	color: #2a3642;
+	margin-bottom: 0.6rem; /* ✅ больше воздуха до кнопок */
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Button group container */
+.btn-group {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	gap: 1.5rem;
+	flex-wrap: wrap;
+	margin-top: 0.5rem;
+}
+
+.btn {
+	display: grid;
+	grid-template-columns: 52px 1fr; /* фиксируем место под иконку */
+	align-items: center;
+
+	padding: 1.05rem 1.35rem;
+	min-width: 320px;
+	border-radius: 18px;
+
+	text-decoration: none;
+	font-size: 1.08rem;
+	font-weight: 600;
+	color: #253343;
+
+	background: rgba(255, 255, 255, 0.55);
+	border: 1px solid rgba(255, 255, 255, 0.7);
+
+	backdrop-filter: blur(14px) saturate(180%);
+	-webkit-backdrop-filter: blur(14px) saturate(180%);
+
+	box-shadow:
+		0 10px 30px rgba(31, 38, 135, 0.12),
+		0 1px 0 rgba(255, 255, 255, 0.6) inset;
+
+	transition:
+		transform 0.18s ease,
+		box-shadow 0.18s ease;
+}
+
+.btn img {
+	width: 44px; /* увеличили */
+	height: 44px; /* увеличили */
+	justify-self: start;
+}
+
+.btn span {
+	text-align: center; /* текст по центру кнопки */
+	justify-self: center;
+	width: 100%;
+	font-size: 1.2rem;
+}
+
+/* Hover and active states for buttons */
+.btn:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 8px 12px rgba(0, 0, 0, 0.12);
+}
+
+.btn:active {
+	transform: translateY(0);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.subtitle {
+	margin: 0 0 0rem; /* отодвигаем от кнопок */
+	font-size: 1.05rem;
+	font-weight: 500;
+	color: rgba(42, 54, 66, 0.65);
+	text-align: center;
+	letter-spacing: 0.01em;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 720px) {
+	.btn-group {
+		flex-direction: column;
+		align-items: center;
+		gap: 1rem;
+	}
+	.btn {
+		width: min(460px, 92vw);
+		min-width: unset;
+	}
+	.logo {
+		width: 150px;
+	}
+	.subtitle {
+		font-size: 0.95rem;
+		margin-bottom: 1.8rem;
+	}
+}
+
+/* Animation keyframes for floating bokeh bubbles */
+@keyframes float {
+	0% {
+		transform: translate3d(0, 0, 0);
+	}
+	50% {
+		transform: translate3d(50px, -40px, 0);
+	}
+	100% {
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+/* Styling for individual bokeh bubbles (created via JS) */
+.bubble {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(40px);
+	opacity: 0.6;
+	will-change: transform;
+	animation-name: float;
+	animation-timing-function: ease-in-out;
+	animation-iteration-count: infinite;
+}
+
+/* Reduce motion: disable transitions and animations where possible */
+@media (prefers-reduced-motion: reduce) {
+	.btn {
+		transition: none;
+	}
+	.btn:hover {
+		transform: none;
+		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+	}
+	.bubble {
+		animation: none;
+	}
+}

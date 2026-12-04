@@ -1,0 +1,49 @@
+<!-- templates/index.html -->
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Цифровой консультант мер поддержки</title>
+		{# Link to the compiled CSS file served from the static directory #}
+		<link
+			rel="stylesheet"
+			href="{{ url_for('static', path='css/styles.css') }}"
+		/>
+		<link
+		  rel="icon"
+		  type="image/png"
+		  href="{{ url_for('static', path='img/logo.png') }}"
+		/>
+	</head>
+	<body>
+		{# Bokeh container for animated light spots; positioned absolutely via CSS
+		#}
+		<div id="bokeh"></div>
+		{# Main hero section containing the logo, heading and action buttons #}
+		<div class="hero">
+			<img
+				src="{{ url_for('static', path='img/logo.png') }}"
+				alt="Логотип"
+				class="logo"
+			/>
+			<h1>Цифровой консультант<br />мер поддержки</h1>
+			<p class="subtitle">Для жителей Волгоградского региона</p>
+			<div class="btn-group">
+				<a href="/chat" class="btn btn-telegram">
+					<img
+						src="{{ url_for('static', path='img/telegram.png') }}"
+						alt="Telegram"
+					/>
+					<span>перейти&nbsp;к&nbsp;чату</span>
+				</a>
+				<a href="/pdf" class="btn btn-pdf">
+					<img src="{{ url_for('static', path='img/pdf.png') }}" alt="PDF" />
+					<span>скачать&nbsp;PDF</span>
+				</a>
+			</div>
+		</div>
+		{# Link to the JavaScript responsible for animated background elements #}
+		<script src="{{ url_for('static', path='js/anim.js') }}"></script>
+	</body>
+</html>

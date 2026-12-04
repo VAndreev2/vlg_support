@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    container_name: vlg_web
+    env_file:
+      - .env
+    ports:
+      - "80:8000"
+    restart: unless-stopped
+    command: uvicorn app:app --host 0.0.0.0 --port 8000
+
+  bot:
+    build: .
+    container_name: vlg_bot
+    env_file:
+      - .env
+    restart: unless-stopped
+    command: python tg_bot.py
